@@ -7,13 +7,11 @@ on:
     branches: [ "master" ]
   workflow_dispatch:
   schedule:
-  - cron: "0 6 1 * *"
+  - cron: "0 6 * * 0"
 
 jobs:
-
   build:
-
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
     - name: Check out the repository
@@ -38,3 +36,14 @@ jobs:
       run: |
         docker push ghcr.io/${{ github.repository }}/fronius-influx-exporter:$(date +'%y%m%d')
         docker push ghcr.io/${{ github.repository }}/fronius-influx-exporter:latest
+        
+    - name: Push newest tag
+      run: |
+        git config user.name "github-actions"
+        git config user.email "actions@github.com"
+
+        echo "ghcr.io/${{ github.repository }}/fronius-influx-exporter:$(date +'%y%m%d')" > current-tag.txt
+        git add current-tag.txt
+        git commit -m "Updated to tag $(date +'%y%m%d')"
+
+        git push
