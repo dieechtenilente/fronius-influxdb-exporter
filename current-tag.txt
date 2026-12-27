@@ -1,1 +1,1 @@
-ghcr.io/dieechtenilente/fronius-influxdb-exporter/fronius-influx-exporter:261220
+ghcr.io/dieechtenilente/fronius-influxdb-exporter/fronius-influx-exporter:261227
